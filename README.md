@@ -104,6 +104,7 @@ CREATE TABLE return_status
             return_book_name VARCHAR(80),
             return_date DATE,
             return_book_isbn VARCHAR(50),
+            book_quality VARCHAR(50)
             FOREIGN KEY (return_book_isbn) REFERENCES books(isbn)
 );
 
@@ -278,7 +279,7 @@ Write a query to update the status of books in the books table to "Yes" when the
 
 ```sql
 
-CREATE OR REPLACE PROCEDURE add_return_records(p_return_id VARCHAR(10), p_issued_id VARCHAR(10), p_book_quality VARCHAR(10))
+CREATE OR REPLACE PROCEDURE add_return_records(p_return_id VARCHAR(10), p_issued_id VARCHAR(30), p_book_quality VARCHAR(50))
 LANGUAGE plpgsql
 AS $$
 
